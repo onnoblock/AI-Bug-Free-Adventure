@@ -1,1 +1,75 @@
+# -------------------------------
+# Visual Studio / VS Code rules
+# -------------------------------
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio Code workspace files
+*.code-workspace
+
+# -------------------------------
+# Node / JavaScript dependencies
+# -------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# -------------------------------
+# Blockchain / Hardhat artifacts
+# -------------------------------
+.cache/
+artifacts/
+coverage/
+coverage.json
+
+# -------------------------------
+# Environment & secrets
+# -------------------------------
+.env
+.env.local
+.env.*.local
+
+# Contract JSON outputs (addresses for frontend)
+frontend/contracts.json
+
+# -------------------------------
+# Frontend build outputs
+# -------------------------------
+/dist/
+/.nuxt/
+/.next/
+/out/
+
+# -------------------------------
+# Logs
+# -------------------------------
+*.log
+logs/
+debug.log
+error.log
+
+# -------------------------------
+# OS-specific files
+# -------------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------------
+# Misc editor files
+# -------------------------------
+*.swp
+*.swo
 
