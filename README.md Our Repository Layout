@@ -1,7 +1,7 @@
 #Our Repository Layout
 
 ├── README.md
-├── LICENSE
+├── LICENSE Apache 2.0
 ├── /contracts/
 │   ├── LandTransfer.sol
 │   ├── RecyclingLedger.sol
