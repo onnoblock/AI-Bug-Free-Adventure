@@ -1,3 +1,6 @@
+# OUR AI DIGITAL WISE COOPERATIVE
+*To ride the Digital Blockchain Era with AI as our Companion.*
+
 # AI-Bug-Free-Adventure
 
 ✅ Our Adventure Metaphor: 
