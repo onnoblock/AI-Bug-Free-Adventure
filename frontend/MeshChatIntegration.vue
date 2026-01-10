@@ -1,1 +1,119 @@
+vue
+<template>
+  <div class="mesh-chat">
+    <h1>📡 Mesh Chat — Our Cooperative</h1>
+
+    <!-- QR-linked Member Identity -->
+    <section class="member-info">
+      <label for="memberId">Enter/Scan Member ID:</label>
+      <input v-model="memberId" id="memberId" placeholder="e.g. 0xABC123..." />
+      <button @click="connectMember">Connect</button>
+    </section>
+
+    <!-- Chat Window -->
+    <section v-if="connected" class="chat-window">
+      <h2>💬 Cooperative Mesh Messages</h2>
+      <div class="messages">
+        <div v-for="(msg, index) in messages" :key="index" class="message">
+          <strong>{{ msg.sender }}:</strong> {{ msg.text }}
+          <span class="timestamp">{{ formatTime(msg.timestamp) }}</span>
+        </div>
+      </div>
+
+      <!-- Message Input -->
+      <div class="chat-input">
+        <input v-model="newMessage" placeholder="Type your message..." @keyup.enter="sendMessage" />
+        <button @click="sendMessage">Send</button>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      memberId: "",
+      connected: false,
+      newMessage: "",
+      messages: [
+        { sender: "Verifier", text: "Welcome to MeshChat! Stay connected even offline.", timestamp: Date.now() }
+      ]
+    };
+  },
+  methods: {
+    connectMember() {
+      if (this.memberId.trim() !== "") {
+        this.connected = true;
+        this.messages.push({
+          sender: "System",
+          text: `Member ${this.memberId} connected to mesh network.`,
+          timestamp: Date.now()
+        });
+      }
+    },
+    sendMessage() {
+      if (this.newMessage.trim() !== "") {
+        this.messages.push({
+          sender: this.memberId || "Anonymous",
+          text: this.newMessage,
+          timestamp: Date.now()
+        });
+        this.newMessage = "";
+      }
+    },
+    formatTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleTimeString();
+    }
+  }
+};
+</script>
+
+<style scoped>
+.mesh-chat {
+  font-family: sans-serif;
+  padding: 1rem;
+  background: #f4f9f9;
+}
+h1 {
+  color: #2c3e50;
+}
+.member-info, .chat-window {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+.messages {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+.message {
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+.timestamp {
+  font-size: 0.8rem;
+  color: #888;
+  margin-left: 0.5rem;
+}
+.chat-input {
+  display: flex;
+  gap: 0.5rem;
+}
+.chat-input input {
+  flex: 1;
+  padding: 0.5rem;
+}
+.chat-input button {
+  padding: 0.5rem 1rem;
+  background: #2c3e50;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+</style>
 
