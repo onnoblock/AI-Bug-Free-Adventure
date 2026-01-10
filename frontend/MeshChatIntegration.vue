@@ -1,3 +1,5 @@
+#  ✅ Extended MeshChatIntegration.vue
+
 vue
 <template>
   <div class="mesh-chat">
@@ -26,6 +28,19 @@ vue
         <button @click="sendMessage">Send</button>
       </div>
     </section>
+
+    <!-- Mesh Node Status Panel -->
+    <section v-if="connected" class="mesh-status">
+      <h2>🌐 Mesh Node Status</h2>
+      <ul>
+        <li v-for="node in nodes" :key="node.name" class="node-item">
+          <span>{{ node.name }}</span>
+          <span :class="node.online ? 'online' : 'offline'">
+            {{ node.online ? 'Online' : 'Offline' }}
+          </span>
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
 
@@ -38,6 +53,13 @@ export default {
       newMessage: "",
       messages: [
         { sender: "Verifier", text: "Welcome to MeshChat! Stay connected even offline.", timestamp: Date.now() }
+      ],
+      nodes: [
+        { name: "Barangay Poblacion", online: true },
+        { name: "Barangay New Isabela", online: false },
+        { name: "Barangay San Emmanuel", online: true },
+        { name: "Barangay Baras", online: true },
+        { name: "Barangay Upper Katungal", online: false }
       ]
     };
   },
@@ -79,7 +101,7 @@ export default {
 h1 {
   color: #2c3e50;
 }
-.member-info, .chat-window {
+.member-info, .chat-window, .mesh-status {
   margin-top: 1.5rem;
   padding: 1rem;
   background: #fff;
@@ -115,5 +137,22 @@ h1 {
   border: none;
   border-radius: 4px;
 }
+.mesh-status ul {
+  list-style: none;
+  padding: 0;
+}
+.node-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+.online {
+  color: green;
+  font-weight: bold;
+}
+.offline {
+  color: red;
+  font-weight: bold;
+}
 </style>
-
