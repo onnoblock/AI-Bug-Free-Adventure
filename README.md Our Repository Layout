@@ -1,1 +1,18 @@
+#Our Repository Layout
 
+├── README.md
+├── LICENSE
+├── /contracts/
+│   ├── LandTransfer.sol
+│   ├── RecyclingLedger.sol
+│   └── MemberRegistry.sol
+├── /docs/
+│   ├── flowcharts/
+│   ├── signage-ready-posters/
+│   └── civic-deployment-guides/
+├── /frontend/
+│   ├── QRDashboard.vue
+│   ├── MeshChatIntegration.vue
+│   └── CoopRewards.vue   
+├── /scripts/
+│   └── deploy.js
